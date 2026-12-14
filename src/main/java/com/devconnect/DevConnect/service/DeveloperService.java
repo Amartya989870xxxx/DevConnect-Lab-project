@@ -1,44 +1,42 @@
 package com.devconnect.DevConnect.service;
 
 import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequest;
-import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.dto.developer.DeveloperResponse;
+import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequest;
+import com.devconnect.DevConnect.dto.developer.UpdateDeveloperRequest;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 public interface DeveloperService {
 
-    /*
-    Retrieves all the developer profiles
+    /**
+     * Retrieves all developer profiles.
      */
-    List<Developer> getAllDevelopers();
+    List<DeveloperResponse> getAllDevelopers();
 
-    /*
-    Retrieves a developer profile by ID
+    /**
+     * Retrieves a developer profile by ID.
      */
-    Optional<Developer> getDeveloperById(Long id);
+    Optional<DeveloperResponse> getDeveloperById(Long id);
 
-    /*
-    Search developers by skill(Case-Sensitive)
+    /**
+     * Searches developers by skill name (case-insensitive).
      */
-    List<Developer> getDeveloperBySkill(String skill);
+    List<DeveloperResponse> getDeveloperBySkill(String skill);
 
-    /*
-    Create a new Developer Profile
+    /**
+     * Creates a new developer profile.
      */
-    Developer createDeveloper(CreateDeveloperRequest createDeveloperRequest);
+    DeveloperResponse createDeveloper(CreateDeveloperRequest request);
 
-    /*
-    Update the complete Developer Profile
+    /**
+     * Replaces an existing developer profile (PUT).
      */
-    Developer replaceDeveloper(Long id, Developer developer);
+    DeveloperResponse replaceDeveloper(Long id, UpdateDeveloperRequest request);
 
-    /*
-    Partially update a developer profile
+    /**
+     * Partially updates an existing developer profile (PATCH).
      */
-    Developer updateDeveloper(Long id, Map<String, Object> updates);
-
-
-
+    DeveloperResponse updateDeveloper(Long id, PatchDeveloperRequest request);
 }

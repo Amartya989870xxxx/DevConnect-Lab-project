@@ -47,14 +47,14 @@ public class Project {
     private List<Skill> techStack = new ArrayList<>();
 
 
-    @Column(name = "created_at")
+    @Column(name = "created_at", updatable = false)
     private LocalDateTime projectCreatedAt;
 
     @Column(name = "github_url")
     private String gitHubUrl;
 
     @ElementCollection(fetch = FetchType.LAZY)
-    @CollectionTable(name = "project_members")
+    @CollectionTable(name = "project_member_ids")
     private List<Long> memberIds;
 
     @PrePersist

@@ -215,26 +215,26 @@ All 23 Postman test screenshots are included in the [`POSTMAN_TESTS/`](./POSTMAN
 
 | # | Screenshot File | What It Shows & Conveys |
 |---|---|---|
-| 01 | `01_Health_Check_200_OK.png` | `GET /health` returns `200 OK` confirming the Spring Boot server is running. |
-| 02 | `02_API_Status_200_OK.png` | `GET /api/v1/status` returns `200 OK` with service metadata and live timestamp. |
-| 03 | `03_Create_Developer_Existing_Duplicate_409_Conflict.png` | `POST /api/v1/developers` with an already-existing email/phone returns `409 Conflict`, proving duplicate protection works against existing PostgreSQL rows. |
-| 04 | `04_Create_Developer_201_Created.png` | `POST /api/v1/developers` with unique data returns `201 Created` and a `DeveloperResponse` DTO with server-generated `id` and `createdAt`. |
-| 05 | `05_Create_Developer_Duplicate_409_Conflict.png` | Re-sending `POST /api/v1/developers` with duplicate email/phone returns `409 Conflict` instead of a 500 database error. |
-| 06 | `06_List_All_Developers_200_OK.png` | `GET /api/v1/developers` returns `200 OK` with a list of `DeveloperResponse` DTOs and bounded `ownedProjects` summaries (no recursive entity loops). |
-| 07 | `07_Get_Developer_By_ID_200_OK.png` | `GET /api/v1/developers/1` returns `200 OK` with the single developer's DTO fields. |
-| 08 | `08_Get_Developer_Unknown_ID_404_Not_Found.png` | `GET /api/v1/developers/99999` returns `404 Not Found` for a non-existent developer ID. |
-| 09 | `09_Search_Developers_By_Skill_Matching_200_OK.png` | `GET /api/v1/developers/search?skill=java` returns `200 OK` with matching developers (case-insensitive JPQL `JOIN` on `Skill` without duplicates). |
-| 10 | `10_Search_Developers_By_Skill_Non_Matching_200_OK_Empty.png` | `GET /api/v1/developers/search?skill=haskell` returns `200 OK` with an empty JSON array `[]` when no developer matches. |
-| 11 | `11_Full_Update_Developer_PUT_200_OK.png` | `PUT /api/v1/developers/1` returns `200 OK`, replacing all mutable fields while preserving `id` and `createdAt`. |
-| 12 | `12_Partial_Update_Developer_PATCH_200_OK.png` | `PATCH /api/v1/developers/1` returns `200 OK`, updating only `city` to `"Pune"` while leaving `name`, `bio`, `skills`, and `createdAt` unchanged. |
-| 13 | `13_Create_Project_201_Created.png` | `POST /api/v1/projects` returns `201 Created` after resolving `ownerId` and `memberIds` from PostgreSQL and returning bounded `owner` and `members` summaries. |
-| 14 | `14_List_All_Projects_200_OK.png` | `GET /api/v1/projects` returns `200 OK` with all projects mapped to `ProjectResponse` DTOs. |
-| 15 | `15_Get_Project_By_ID_200_OK.png` | `GET /api/v1/projects/1` returns `200 OK` with the single project's DTO fields. |
-| 16 | `16_Get_Project_Unknown_ID_404_Not_Found.png` | `GET /api/v1/projects/99999` returns `404 Not Found` for a non-existent project ID. |
-| 17 | `17_Search_Projects_By_Skill_Matching_200_OK.png` | `GET /api/v1/projects/search?skill=postgresql` returns `200 OK` with matching projects across `skills` and `techStack`. |
-| 18 | `18_Search_Projects_By_Skill_Non_Matching_200_OK_Empty.png` | `GET /api/v1/projects/search?skill=rust` returns `200 OK` with `[]` when no project matches. |
-| 19 | `19_Get_Projects_By_Developer_ID_200_OK.png` | `GET /api/v1/projects/developer/1` returns `200 OK` with all projects owned by or joined by developer `1`. |
-| 20 | `20_Full_Update_Project_PUT_200_OK.png` | `PUT /api/v1/projects/1` returns `200 OK`, replacing mutable project fields while preserving `projectId` and `projectCreatedAt`. |
-| 21 | `21_Partial_Update_Project_PATCH_200_OK.png` | `PATCH /api/v1/projects/1` returns `200 OK`, updating only `projectDescription` while keeping `projectTitle`, `skills`, `techStack`, and `projectCreatedAt` unchanged. |
-| 22 | `22_Restart_Persistence_Get_Developer_By_ID_200_OK.png` | `GET /api/v1/developers/1` after restarting the Spring Boot server returns `200 OK` with `"city": "Pune"` and updated `ownedProjects`, proving PostgreSQL persistence. |
-| 23 | `23_Restart_Persistence_Get_Project_By_ID_200_OK.png` | `GET /api/v1/projects/1` after restarting the Spring Boot server returns `200 OK` with `"projectDescription": "Patched description only"`, proving PostgreSQL persistence. |
+| 01 | [`01_Health_Check_200_OK.png`](./POSTMAN_TESTS/01_Health_Check_200_OK.png) | `GET /health` returns `200 OK` confirming the Spring Boot server is running. |
+| 02 | [`02_API_Status_200_OK.png`](./POSTMAN_TESTS/02_API_Status_200_OK.png) | `GET /api/v1/status` returns `200 OK` with service metadata and live timestamp. |
+| 03 | [`03_Create_Developer_Existing_Duplicate_409_Conflict.png`](./POSTMAN_TESTS/03_Create_Developer_Existing_Duplicate_409_Conflict.png) | `POST /api/v1/developers` with an already-existing email/phone returns `409 Conflict`, proving duplicate protection works against existing PostgreSQL rows. |
+| 04 | [`04_Create_Developer_201_Created.png`](./POSTMAN_TESTS/04_Create_Developer_201_Created.png) | `POST /api/v1/developers` with unique data returns `201 Created` and a `DeveloperResponse` DTO with server-generated `id` and `createdAt`. |
+| 05 | [`05_Create_Developer_Duplicate_409_Conflict.png`](./POSTMAN_TESTS/05_Create_Developer_Duplicate_409_Conflict.png) | Re-sending `POST /api/v1/developers` with duplicate email/phone returns `409 Conflict` instead of a 500 database error. |
+| 06 | [`06_List_All_Developers_200_OK.png`](./POSTMAN_TESTS/06_List_All_Developers_200_OK.png) | `GET /api/v1/developers` returns `200 OK` with a list of `DeveloperResponse` DTOs and bounded `ownedProjects` summaries (no recursive entity loops). |
+| 07 | [`07_Get_Developer_By_ID_200_OK.png`](./POSTMAN_TESTS/07_Get_Developer_By_ID_200_OK.png) | `GET /api/v1/developers/1` returns `200 OK` with the single developer's DTO fields. |
+| 08 | [`08_Get_Developer_Unknown_ID_404_Not_Found.png`](./POSTMAN_TESTS/08_Get_Developer_Unknown_ID_404_Not_Found.png) | `GET /api/v1/developers/99999` returns `404 Not Found` for a non-existent developer ID. |
+| 09 | [`09_Search_Developers_By_Skill_Matching_200_OK.png`](./POSTMAN_TESTS/09_Search_Developers_By_Skill_Matching_200_OK.png) | `GET /api/v1/developers/search?skill=java` returns `200 OK` with matching developers (case-insensitive JPQL `JOIN` on `Skill` without duplicates). |
+| 10 | [`10_Search_Developers_By_Skill_Non_Matching_200_OK_Empty.png`](./POSTMAN_TESTS/10_Search_Developers_By_Skill_Non_Matching_200_OK_Empty.png) | `GET /api/v1/developers/search?skill=haskell` returns `200 OK` with an empty JSON array `[]` when no developer matches. |
+| 11 | [`11_Full_Update_Developer_PUT_200_OK.png`](./POSTMAN_TESTS/11_Full_Update_Developer_PUT_200_OK.png) | `PUT /api/v1/developers/1` returns `200 OK`, replacing all mutable fields while preserving `id` and `createdAt`. |
+| 12 | [`12_Partial_Update_Developer_PATCH_200_OK.png`](./POSTMAN_TESTS/12_Partial_Update_Developer_PATCH_200_OK.png) | `PATCH /api/v1/developers/1` returns `200 OK`, updating only `city` to `"Pune"` while leaving `name`, `bio`, `skills`, and `createdAt` unchanged. |
+| 13 | [`13_Create_Project_201_Created.png`](./POSTMAN_TESTS/13_Create_Project_201_Created.png) | `POST /api/v1/projects` returns `201 Created` after resolving `ownerId` and `memberIds` from PostgreSQL and returning bounded `owner` and `members` summaries. |
+| 14 | [`14_List_All_Projects_200_OK.png`](./POSTMAN_TESTS/14_List_All_Projects_200_OK.png) | `GET /api/v1/projects` returns `200 OK` with all projects mapped to `ProjectResponse` DTOs. |
+| 15 | [`15_Get_Project_By_ID_200_OK.png`](./POSTMAN_TESTS/15_Get_Project_By_ID_200_OK.png) | `GET /api/v1/projects/1` returns `200 OK` with the single project's DTO fields. |
+| 16 | [`16_Get_Project_Unknown_ID_404_Not_Found.png`](./POSTMAN_TESTS/16_Get_Project_Unknown_ID_404_Not_Found.png) | `GET /api/v1/projects/99999` returns `404 Not Found` for a non-existent project ID. |
+| 17 | [`17_Search_Projects_By_Skill_Matching_200_OK.png`](./POSTMAN_TESTS/17_Search_Projects_By_Skill_Matching_200_OK.png) | `GET /api/v1/projects/search?skill=postgresql` returns `200 OK` with matching projects across `skills` and `techStack`. |
+| 18 | [`18_Search_Projects_By_Skill_Non_Matching_200_OK_Empty.png`](./POSTMAN_TESTS/18_Search_Projects_By_Skill_Non_Matching_200_OK_Empty.png) | `GET /api/v1/projects/search?skill=rust` returns `200 OK` with `[]` when no project matches. |
+| 19 | [`19_Get_Projects_By_Developer_ID_200_OK.png`](./POSTMAN_TESTS/19_Get_Projects_By_Developer_ID_200_OK.png) | `GET /api/v1/projects/developer/1` returns `200 OK` with all projects owned by or joined by developer `1`. |
+| 20 | [`20_Full_Update_Project_PUT_200_OK.png`](./POSTMAN_TESTS/20_Full_Update_Project_PUT_200_OK.png) | `PUT /api/v1/projects/1` returns `200 OK`, replacing mutable project fields while preserving `projectId` and `projectCreatedAt`. |
+| 21 | [`21_Partial_Update_Project_PATCH_200_OK.png`](./POSTMAN_TESTS/21_Partial_Update_Project_PATCH_200_OK.png) | `PATCH /api/v1/projects/1` returns `200 OK`, updating only `projectDescription` while keeping `projectTitle`, `skills`, `techStack`, and `projectCreatedAt` unchanged. |
+| 22 | [`22_Restart_Persistence_Get_Developer_By_ID_200_OK.png`](./POSTMAN_TESTS/22_Restart_Persistence_Get_Developer_By_ID_200_OK.png) | `GET /api/v1/developers/1` after restarting the Spring Boot server returns `200 OK` with `"city": "Pune"` and updated `ownedProjects`, proving PostgreSQL persistence. |
+| 23 | [`23_Restart_Persistence_Get_Project_By_ID_200_OK.png`](./POSTMAN_TESTS/23_Restart_Persistence_Get_Project_By_ID_200_OK.png) | `GET /api/v1/projects/1` after restarting the Spring Boot server returns `200 OK` with `"projectDescription": "Patched description only"`, proving PostgreSQL persistence. |
